@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Защищённая НСУ — контрольная работа №4 • Вариант 3</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="layout">
+    <property name="spacing">
+     <number>8</number>
+    </property>
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+
+    <!-- ВЕРХНИЙ БЛОК: ФЛОТ + ФИЛЬТРАЦИЯ -->
+    <item>
+     <layout class="QHBoxLayout" name="topPanelLayout">
+      <item>
+       <widget class="QGroupBox" name="groupFleet">
+        <property name="title">
+         <string>Управление флотом БПЛА</string>
+        </property>
+        <layout class="QHBoxLayout" name="toolbar">
+         <item>
+          <widget class="QPushButton" name="startAll">
+           <property name="text">
+            <string>Запустить все БПЛА</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="selected"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="toggle">
+           <property name="text">
+            <string>Запустить</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="counts"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QGroupBox" name="groupFilters">
+        <property name="title">
+         <string>Параметры фильтрации</string>
+        </property>
+        <layout class="QHBoxLayout" name="filters">
+         <item>
+          <widget class="QDoubleSpinBox" name="alpha">
+           <property name="prefix">
+            <string>α = </string>
+           </property>
+           <property name="minimum">
+            <double>0.05</double>
+           </property>
+           <property name="maximum">
+            <double>1.0</double>
+           </property>
+           <property name="singleStep">
+            <double>0.05</double>
+           </property>
+           <property name="value">
+            <double>0.2</double>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="step">
+           <property name="text">
+            <string>Ступень 50 → 100 м</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="rms"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <!-- СРЕДНИЙ БЛОК: ПОЛЁТНЫЙ КОНТРОЛЛЕР -->
+    <item>
+     <widget class="QGroupBox" name="groupControls">
+      <property name="title">
+       <string>Командный интерфейс полёта</string>
+      </property>
+      <layout class="QHBoxLayout" name="controls">
+       <item>
+        <widget class="QLabel" name="mode"/>
+       </item>
+       <item>
+        <widget class="QPushButton" name="arm">
+         <property name="text">
+          <string>Армировать</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QDoubleSpinBox" name="target">
+         <property name="suffix">
+          <string> м</string>
+         </property>
+         <property name="maximum">
+          <double>5000.0</double>
+         </property>
+         <property name="value">
+          <double>120.0</double>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="takeoff">
+         <property name="text">
+          <string>Взлёт</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="returnButton">
+         <property name="text">
+          <string>Возврат</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="land">
+         <property name="text">
+          <string>Посадка</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="ack"/>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- ИНФОРМАЦИОННЫЙ СЛОЙ: ИСТОЧНИКИ + ОШИБКИ -->
+    <item>
+     <layout class="QHBoxLayout" name="statusRow">
+      <item>
+       <widget class="QGroupBox" name="groupSources">
+        <property name="title">
+         <string>Источники данных</string>
+        </property>
+        <layout class="QHBoxLayout" name="sources"/>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupErrors">
+        <property name="title">
+         <string>Диагностика и ошибки</string>
+        </property>
+        <layout class="QHBoxLayout" name="errors"/>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <!-- ЦЕНТРАЛЬНАЯ ЧАСТЬ: ГРАФИК (РАСШИРЯЕМЫЙ) -->
+    <item>
+     <widget class="QGroupBox" name="groupGraph">
+      <property name="title">
+       <string>Телеметрия и анализ сигнала</string>
+      </property>
+      <layout class="QVBoxLayout" name="graph"/>
+     </widget>
+    </item>
+
+    <!-- НИЖНЯЯ ЧАСТЬ: ЖУРНАЛ СОБЫТИЙ -->
+    <item>
+     <widget class="QGroupBox" name="groupLog">
+      <property name="title">
+       <string>Журнал событий</string>
+      </property>
+      <layout class="QVBoxLayout" name="logLayout">
+       <property name="leftMargin">
+        <number>6</number>
+       </property>
+       <property name="topMargin">
+        <number>6</number>
+       </property>
+       <property name="rightMargin">
+        <number>6</number>
+       </property>
+       <property name="bottomMargin">
+        <number>6</number>
+       </property>
+       <item>
+        <widget class="QPlainTextEdit" name="log">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>130</height>
+          </size>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
